@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geo3D — Stereometriya laboratoriyasi</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--text:#eef5ff;--muted:#9eb0c8;--cyan:#55d6ff;--violet:#9b8cff;--line:#263a54;--green:#62e6b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0%,#18294a 0,#08111f 42%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,5vw,64px);border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#08111fdc;backdrop-filter:blur(16px);z-index:5}
+.logo{font-weight:850;letter-spacing:-.7px;font-size:22px}.logo span{color:var(--cyan)}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:7px 11px;border-radius:30px}
+main{max-width:1250px;margin:auto;padding:34px 22px 60px}.hero{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:26px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,52px);letter-spacing:-2px;line-height:1.05;margin:10px 0}.hero p{color:var(--muted);max-width:650px;line-height:1.65;margin:0}.pill{background:#55d6ff18;color:var(--cyan);border:1px solid #55d6ff44;padding:10px 14px;border-radius:12px;white-space:nowrap;font-size:13px}
+.layout{display:grid;grid-template-columns: minmax(0,1.6fr) minmax(280px,.8fr);gap:18px}.card{background:linear-gradient(145deg,#122239,#0e1a2b);border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 50px #0003;overflow:hidden}.cardhead{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.cardhead h2{font-size:15px;margin:0}.sub{font-size:12px;color:var(--muted)}.stage{height:420px;position:relative;background:radial-gradient(ellipse at center,#1a3150 0,#0c192b 65%)}#scene{width:100%;height:100%;display:block}.hint{position:absolute;bottom:13px;left:14px;color:#a9bdd5;background:#071321b8;border:1px solid #ffffff18;padding:8px 11px;border-radius:10px;font-size:11px;pointer-events:none}
+.controls{padding:17px;display:grid;gap:17px}.field label{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:9px}.field strong{color:var(--cyan);font-variant-numeric:tabular-nums}select,input[type=range]{width:100%}select{background:#0b1728;color:var(--text);border:1px solid var(--line);padding:12px;border-radius:11px;font-size:14px;outline:none}input[type=range]{accent-color:var(--cyan);cursor:pointer}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.button{background:linear-gradient(120deg,#55d6ff,#8c8aff);color:#071321;border:0;border-radius:11px;padding:11px 14px;font-weight:800;cursor:pointer}.button.secondary{background:#1b304a;color:var(--text);border:1px solid var(--line)}.actions{display:flex;gap:9px}.actions button{flex:1}
+.side{display:grid;gap:18px;align-content:start}.formula{padding:18px}.formula h3,.section2d h3{margin:0 0 10px;font-size:14px}.formula p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}.formula .equation{margin-top:13px;padding:12px;border-radius:12px;background:#091727;color:#b8eaff;font-size:14px;text-align:center}
+#sectionCanvas{width:100%;height:230px;display:block;background:radial-gradient(ellipse at center,#152a45,#0b1727);border-radius:0 0 18px 18px}.section-note{padding:12px 16px;color:var(--muted);font-size:12px;line-height:1.5}
+.topics{margin-top:24px}.topics h2{font-size:19px;margin:0 0 13px}.topicgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.topic{padding:16px;border-radius:15px;background:#101e31;border:1px solid var(--line)}.topic .ico{font-size:23px}.topic h3{font-size:14px;margin:9px 0 5px}.topic p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+footer{padding:25px;text-align:center;color:#71849e;font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.topicgrid{grid-template-columns:repeat(2,1fr)}.stage{height:350px}}
+@media(max-width:480px){main{padding:25px 13px 45px}header{padding:15px}.tag{display:none}.topicgrid{grid-template-columns:1fr 1fr}.stage{height:300px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">Geo<span>3D</span> <span style="color:#eef5ff;font-weight:500">/ LAB</span></div><div class="tag">STEREOMETRIYA • INTERAKTIV LABORATORIYA</div></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">Fazoni kashf et</div><h1>Geometriyani <span style="color:var(--cyan)">3D</span> ko‘r.</h1><p>Hajmli jismlarni aylantir, ularning ichidan tekislik o‘tkaz va hosil bo‘lgan kesimni 2D ko‘rinishda kuzat. Stereometriya endi ko‘z oldingda!</p></div>
+ <div class="pill">● Jonli 3D model</div>
+</section>
+<div class="layout">
+ <section class="card">
+  <div class="cardhead"><div><h2>3D shakl laboratoriyasi</h2><div class="sub">Sichqoncha bilan aylantir • g‘ildirak bilan yaqinlashtir</div></div><span class="sub">01 / MODEL</span></div>
+  <div class="stage"><canvas id="scene"></canvas><div class="hint">↔ Sudrab aylantir · Scroll — zoom</div></div>
+  <div class="controls">
+   <div class="field"><label for="shape">Geometrik jism <strong id="shapeName">Kub</strong></label><select id="shape">
+    <option value="cube">Kub</option><option value="pyramid">To‘rtburchakli piramida</option><option value="tetra">Uchburchakli piramida (tetraedr)</option><option value="prism">Uchburchakli prizma</option><option value="cylinder">Silindr</option><option value="cone">Konus</option><option value="sphere">Shar</option><option value="combo">Kub ichida piramida</option>
+   </select></div>
+   <div class="two">
+    <div class="field"><label>Kesuvchi tekislik balandligi <strong id="heightVal">0.00</strong></label><input id="height" type="range" min="-1.5" max="1.5" step=".01" value="0"></div>
+    <div class="field"><label>Tekislik burchagi <strong id="angleVal">0°</strong></label><input id="angle" type="range" min="0" max="90" step="1" value="0"></div>
+   </div>
+   <div class="actions"><button class="button" id="reset">↺ Ko‘rinishni tiklash</button><button class="button secondary" id="togglePlane">Tekislikni yashirish</button></div>
+  </div>
+ </section>
+ <aside class="side">
+  <section class="card section2d"><div class="cardhead"><div><h2>2D kesim natijasi</h2><div class="sub">Tekislik bilan kesishgan chiziqlar</div></div><span class="sub">02 / KESIM</span></div><canvas id="sectionCanvas" width="600" height="420"></canvas><div class="section-note" id="sectionInfo">Kesim shaklini ko‘rish uchun jismni tekislik bilan kesing. Tekislik holatini slayderlar orqali o‘zgartiring.</div></section>
+  <section class="card formula"><h3>📐 Stereometriya eslatmasi</h3><p><b>Kesim</b> — fazoviy jismning tekislik bilan kesishishidan hosil bo‘lgan yassi shakl. Kesimning ko‘rinishi tekislikning jismga nisbatan joylashuviga bog‘liq.</p><div class="equation">V<sub>kub</sub> = a³ &nbsp; • &nbsp; S<sub>kub</sub> = 6a²</div></section>
+ </aside>
+</div>
+<section class="topics"><h2>O‘rganiladigan mavzular</h2><div class="topicgrid">
+ <article class="topic"><div class="ico">🧊</div><h3>Ko‘pyoqlar</h3><p>Kub, prizma, piramida va ularning yoqlari, qirralari, uchlari.</p></article>
+ <article class="topic"><div class="ico">⚪</div><h3>Aylanish jismlari</h3><p>Silindr, konus va shar. Asos, balandlik va radius.</p></article>
+ <article class="topic"><div class="ico">✂️</div><h3>Tekis kesimlar</h3><p>Jismni turli burchak va balandlikda kesib, kesimni kuzatish.</p></article>
+ <article class="topic"><div class="ico">📏</div><h3>Sirt va hajm</h3><p>Asosiy formulalar va geometrik kattaliklar orasidagi bog‘lanish.</p></article>
+</div></section>
+</main><footer>Geo3D Lab · Stereometriyani tajriba orqali o‘rgan</footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const canvas=document.querySelector('#scene'), renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(canvas.clientWidth,canvas.clientHeight,false); renderer.setClearColor(0x000000,0); renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(42,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(4.2,3.2,5.2);
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.target.set(0,0,0);
+scene.add(new THREE.HemisphereLight(0xc6e8ff,0x26334a,2));
+const light=new THREE.DirectionalLight(0xffffff,2.3);light.position.set(4,6,5);scene.add(light);
+const group=new THREE.Group();scene.add(group);
+const planeGeo=new THREE.PlaneGeometry(4.8,4.8);const planeMat=new THREE.MeshBasicMaterial({color:0x55d6ff,transparent:true,opacity:.13,side:THREE.DoubleSide,depthWrite:false});
+const planeMesh=new THREE.Mesh(planeGeo,planeMat);scene.add(planeMesh);
+const planeEdge=new THREE.LineSegments(new THREE.EdgesGeometry(planeGeo),new THREE.LineBasicMaterial({color:0x55d6ff,transparent:true,opacity:.75}));planeMesh.add(planeEdge);
+let sectionLines=null, showPlane=true, currentShape='cube';
+const materials={solid:new THREE.MeshStandardMaterial({color:0x638cff,metalness:.18,roughness:.32,transparent:true,opacity:.78,side:THREE.DoubleSide}),wire:new THREE.LineBasicMaterial({color:0xb9d5ff,transparent:true,opacity:.8}),cut:new THREE.LineBasicMaterial({color:0x62e6b2,linewidth:3})};
+function addMesh(geo,material=materials.solid){const m=new THREE.Mesh(geo,material);group.add(m);const edges=new THREE.LineSegments(new THREE.EdgesGeometry(geo),materials.wire);group.add(edges);return m}
+function buildShape(type){while(group.children.length) {const o=group.children.pop();o.geometry?.dispose()} currentShape=type;
+ if(type==='cube'||type==='combo')addMesh(new THREE.BoxGeometry(2,2,2));
+ if(type==='pyramid'){const g=new THREE.ConeGeometry(1.35,2,4,1);g.rotateY(Math.PI/4);addMesh(g)}
+ if(type==='tetra')addMesh(new THREE.TetrahedronGeometry(1.55));
+ if(type==='prism'){const g=new THREE.CylinderGeometry(1.1,1.1,2,3,1);g.rotateY(Math.PI/6);addMesh(g)}
+ if(type==='cylinder')addMesh(new THREE.CylinderGeometry(1,1,2,48));
+ if(type==='cone')addMesh(new THREE.ConeGeometry(1.2,2.2,48));
+ if(type==='sphere')addMesh(new THREE.SphereGeometry(1.25,36,24));
+ if(type==='combo'){const g=new THREE.ConeGeometry(.92,1.45,4,1);g.rotateY(Math.PI/4);g.position.y=-.05;addMesh(g,new THREE.MeshStandardMaterial({color:0xffb86b,transparent:true,opacity:.88,side:THREE.DoubleSide}))}
+}
+function planeParams(){const a=Number(document.querySelector('#angle').value)*Math.PI/180,h=Number(document.querySelector('#height').value);return {n:new THREE.Vector3(Math.sin(a),Math.cos(a),0).normalize(),h}}
+function updatePlane(){const {n,h}=planeParams();planeMesh.position.copy(n.clone().multiplyScalar(h));planeMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),n);planeMesh.visible=showPlane}
+function intersect(){if(sectionLines){scene.remove(sectionLines);sectionLines.geometry.dispose();sectionLines=null}
+ const {n,h}=planeParams(),segments=[],pts=[];
+ group.updateMatrixWorld(true);
+ group.traverse(obj=>{if(!obj.isMesh)return;const pos=obj.geometry.attributes.position;const idx=obj.geometry.index;const count=idx?idx.count:pos.count;
+ for(let i=0;i<count;i+=3){const tri=[];for(let k=0;k<3;k++){const vi=idx?idx.getX(i+k):i+k;tri.push(new THREE.Vector3().fromBufferAttribute(pos,vi).applyMatrix4(obj.matrixWorld))}
+ const hits=[];for(let e=0;e<3;e++){const p=tri[e],q=tri[(e+1)%3],dp=n.dot(p)-h,dq=n.dot(q)-h;if((dp< -1e-6&&dq>1e-6)||(dp>1e-6&&dq< -1e-6)){const t=dp/(dp-dq);hits.push(p.clone().lerp(q,t))}else if(Math.abs(dp)<1e-6)hits.push(p.clone())}
+ if(hits.length>=2){let p=hits[0],q=hits[1];if(p.distanceTo(q)>1e-5)segments.push(p,q)}
+ }}
+ );
+ if(segments.length){const geo=new THREE.BufferGeometry().setFromPoints(segments);sectionLines=new THREE.LineSegments(geo,materials.cut);scene.add(sectionLines)}
+ draw2D(segments,n,h);
+}
+function draw2D(segments,n,h){const c=document.querySelector('#sectionCanvas'),ctx=c.getContext('2d'),w=c.width,H=c.height;ctx.clearRect(0,0,w,H);ctx.strokeStyle='#29425f';ctx.lineWidth=1;for(let x=0;x<w;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ if(!segments.length){document.querySelector('#sectionInfo').textContent='Bu holatda tekislik jismni kesmayapti. Balandlik yoki burchakni o‘zgartirib ko‘ring.';return}
+ const u=new THREE.Vector3(0,0,1).cross(n);if(u.length()<.01)u.set(1,0,0);u.normalize();const v=n.clone().cross(u).normalize();const coords=segments.map(p=>[p.dot(u),p.dot(v)]);let minX=Math.min(...coords.map(p=>p[0])),maxX=Math.max(...coords.map(p=>p[0])),minY=Math.min(...coords.map(p=>p[1])),maxY=Math.max(...coords.map(p=>p[1]));const scale=Math.min((w-100)/Math.max(maxX-minX,.2),(H-100)/Math.max(maxY-minY,.2));const cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+ ctx.strokeStyle='#62e6b2';ctx.lineWidth=4;ctx.lineCap='round';ctx.shadowColor='#62e6b2';ctx.shadowBlur=10;ctx.beginPath();for(let i=0;i<coords.length;i+=2){const a=coords[i],b=coords[i+1];ctx.moveTo(w/2+(a[0]-cx)*scale,H/2-(a[1]-cy)*scale);ctx.lineTo(w/2+(b[0]-cx)*scale,H/2-(b[1]-cy)*scale)}ctx.stroke();ctx.shadowBlur=0;
+ document.querySelector('#sectionInfo').textContent=`Kesim chiziqlari: ${segments.length/2} ta. Tekislik balandligi ${h.toFixed(2)}, burchagi ${Math.round(Number(document.querySelector('#angle').value))}°.`;
+}
+function update(){updatePlane();intersect();document.querySelector('#heightVal').textContent=Number(document.querySelector('#height').value).toFixed(2);document.querySelector('#angleVal').textContent=document.querySelector('#angle').value+'°'}
+document.querySelector('#shape').addEventListener('change',e=>{buildShape(e.target.value);document.querySelector('#shapeName').textContent=e.target.selectedOptions[0].text;update()});
+document.querySelector('#height').addEventListener('input',update);document.querySelector('#angle').addEventListener('input',update);
+document.querySelector('#togglePlane').addEventListener('click',()=>{showPlane=!showPlane;updatePlane();document.querySelector('#togglePlane').textContent=showPlane?'Tekislikni yashirish':'Tekislikni ko‘rsatish'});
+document.querySelector('#reset').addEventListener('click',()=>{camera.position.set(4.2,3.2,5.2);controls.target.set(0,0,0);controls.update();document.querySelector('#height').value=0;document.querySelector('#angle').value=0;update()});
+buildShape('cube');update();
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+</script>
+</body></html>
